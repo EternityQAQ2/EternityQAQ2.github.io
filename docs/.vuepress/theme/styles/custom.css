@@ -65,6 +65,38 @@ body:not(:has(.vp-home-hero)) {
   background-color: rgba(0, 0, 0, 0.15) !important;
 }
 
+/* Use the home hero's left inset consistently across every page and locale. */
+.vp-navbar .wrapper {
+  padding-inline: max(6vw, 48px);
+}
+
+.vp-navbar .container {
+  max-width: none;
+}
+
+@media (max-width: 768px) {
+  .vp-navbar .wrapper {
+    padding-inline: 20px;
+  }
+}
+
+/* Keep sidebar pages on the same navbar grid instead of reserving a title column. */
+@media (min-width: 960px) {
+  .vp-navbar.has-sidebar .wrapper {
+    padding-inline: max(6vw, 48px);
+  }
+
+  .vp-navbar.has-sidebar .container > .title {
+    position: static;
+    width: auto;
+    padding: 0;
+  }
+
+  .vp-navbar.has-sidebar .container > .content {
+    padding: 0;
+  }
+}
+
 .vp-navbar.home .divider-line {
   background-color: var(--vp-c-gutter);
   opacity: 0.6;
@@ -286,23 +318,8 @@ body:not(:has(.vp-home-hero)) {
  * Gallery — full-screen Afilmory iframe
  * ============================================================ */
 
-/* Make ALL VuePress backgrounds transparent so the gallery-wrapper's
-   wallpaper shows through; the iframe content is also transparent in
-   embed mode, so the wallpaper is visible at every layer.
-   Must override both light and dark mode variants. */
-body:has(.gallery-wrapper),
-[data-theme="dark"] body:has(.gallery-wrapper) {
-  --vp-c-bg: transparent;
-  --vp-c-bg-alt: transparent;
-  --vp-c-bg-elv: transparent;
-  --vp-c-bg-soft: transparent;
-  background-color: transparent !important;
-}
-
-/* Don't show the faint body::before wallpaper — the gallery-wrapper
-   already has its own full-opacity wallpaper */
-body:has(.gallery-wrapper)::before,
-[data-theme="dark"] body:has(.gallery-wrapper)::before {
+/* Keep the standard blog theme variables for navbar, menus and translations. */
+body:has(.gallery-wrapper)::before {
   opacity: 0 !important;
 }
 

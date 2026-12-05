@@ -136,7 +136,7 @@ const PhotoCard = ({ photo }: { photo: PhotoManifest }) => {
           handleClick()
         }
       }}
-      className="group flex flex-col gap-2 overflow-hidden border border-white/5 bg-white/5 p-2 backdrop-blur-sm transition-all duration-200 hover:border-white/10 hover:bg-white/8 lg:h-44 lg:flex-row lg:gap-3"
+      className="gallery-list-card group flex flex-col gap-2 overflow-hidden border border-white/5 bg-white/5 p-2 backdrop-blur-sm transition-all duration-200 hover:border-white/10 hover:bg-white/8 lg:h-44 lg:flex-row lg:gap-3"
     >
       {/* 缩略图 - 移动端按宽高比，桌面端固定高度 */}
       <div
@@ -173,7 +173,7 @@ const PhotoCard = ({ photo }: { photo: PhotoManifest }) => {
       </div>
 
       {/* 元数据 - 移动端自适应，桌面端固定高度 */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden py-1 lg:h-full">
+      <div className="gallery-list-details flex min-w-0 flex-1 flex-col overflow-hidden py-1 lg:h-full">
         {/* 标题和基本信息 */}
         <div className="min-h-0 flex-1 overflow-y-auto">
           <h3 className="mb-1.5 text-sm font-semibold text-white lg:text-base">{photo.title}</h3>

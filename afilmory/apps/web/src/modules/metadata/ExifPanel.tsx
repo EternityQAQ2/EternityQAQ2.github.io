@@ -47,7 +47,7 @@ export const ExifPanel: FC<ExifPanelProps> = ({ currentPhoto, exifData, onClose,
         isMobile
           ? 'exif-panel-mobile fixed right-0 bottom-0 left-0 z-10 max-h-[60vh] w-full rounded-t-2xl backdrop-blur-2xl'
           : 'relative w-80 shrink-0 backdrop-blur-2xl'
-      } border-accent/20 flex flex-col text-white`}
+      } gallery-inspector border-accent/20 flex flex-col text-white`}
       initial={{
         opacity: 0,
         ...(isMobile ? { y: 100 } : { x: 100 }),

@@ -8,18 +8,70 @@ body {
   @apply grow h-0 shrink-0 overflow-auto relative;
 }
 
-html[data-embed],
-html[data-embed] body {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
-    url('/desktop.png') center / cover no-repeat fixed !important;
+/* Keep the wallpaper behind the content; blur only the background layer. */
+html {
+  isolation: isolate;
+  --gallery-backdrop-tint: rgba(255, 255, 255, 0.78);
+  --gallery-panel: #f3f4f6;
+  --color-background: #f3f4f6;
+  background: #f3f4f6;
 }
 
-/* Non-embedded mode: white semi-transparent overlay + wallpaper (match blog page style) */
-html:not([data-embed]) body {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
-    url('/desktop.png') center / cover no-repeat fixed;
+html[data-theme="dark"] {
+  --gallery-backdrop-tint: rgba(18, 23, 30, 0.82);
+  --gallery-panel: #181d24;
+  --color-background: #1c1c1e;
+  background: #181d24;
+}
+
+html::before {
+  content: '';
+  position: fixed;
+  inset: -24px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--gallery-backdrop-tint), var(--gallery-backdrop-tint)),
+    url('/desktop.png') center / cover no-repeat;
+  filter: blur(12px);
+}
+
+html body {
+  z-index: 1;
+  background: transparent;
+}
+
+html #splash-screen { background: var(--gallery-panel) !important; }
+html[data-theme="light"] #splash-screen h1 { color: #202936 !important; }
+html[data-theme="light"] #splash-screen p { color: #526070 !important; }
+
+/* These surfaces used fixed white text. Limit the light palette to information
+   panels so labels over photographs and dark image overlays remain white. */
+html[data-theme="light"] :is(.gallery-list-details, .gallery-header, .gallery-inspector) {
+  color: #202936;
+}
+html[data-theme="light"] :is(.gallery-list-details, .gallery-header, .gallery-inspector) :is(
+  [class~="text-white"], [class~="text-white/90"], [class~="text-white/80"]
+):not([class~="bg-blue-500"]) {
+  color: #202936;
+}
+html[data-theme="light"] :is(.gallery-list-details, .gallery-header, .gallery-inspector) :is(
+  [class~="text-white/70"], [class~="text-white/60"], [class~="text-white/50"], [class~="text-white/40"]
+) {
+  color: #526070;
+}
+html[data-theme="light"] .gallery-list-card {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(32, 41, 54, 0.12);
+}
+html[data-theme="light"] .gallery-list-card:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(32, 41, 54, 0.2);
+}
+html[data-theme="light"] .gallery-list-details :is([class~="bg-white/10"], [class~="bg-white/5"]) {
+  background: rgba(32, 41, 54, 0.07);
+}
+html[data-theme="light"] .gallery-list-details [class~="border-white/10"] {
+  border-color: rgba(32, 41, 54, 0.12);
 }
 
 @media screen and (min-width: 1024px) {
