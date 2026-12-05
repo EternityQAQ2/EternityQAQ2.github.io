@@ -9,7 +9,7 @@ config:
     filter: saturate(0.9) brightness(0.9)
     hero:
       name: Linxaura
-      tagline: Forward, through hesitation and resolve.
+      tagline: A pause in thought, a journey through landscapes.
       text: A personal site for code inspirations and fleeting moments.
       actions:
         -

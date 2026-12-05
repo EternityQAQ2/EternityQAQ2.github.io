@@ -9,7 +9,7 @@ config:
     filter: saturate(0.9) brightness(0.9)
     hero:
       name: Linxaura
-      tagline: 犹豫和果决中前进。
+      tagline: 一念踌躇，一程山水。
       text: 一个记录代码灵感与光影瞬间的个人站点。
       actions:
         -

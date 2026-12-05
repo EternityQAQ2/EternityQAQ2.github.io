@@ -31,11 +31,21 @@ body:not(:has(.vp-home-hero)) {
   --vp-c-bg-soft: rgba(246, 246, 247, 0.9);
 }
 
+/* A shared cool charcoal palette for dark page surfaces. */
 [data-theme="dark"] body:not(:has(.vp-home-hero)) {
-  --vp-c-bg: rgba(27, 27, 31, 0.88);
-  --vp-c-bg-alt: rgba(22, 22, 24, 0.86);
-  --vp-c-bg-elv: rgba(32, 33, 39, 0.9);
-  --vp-c-bg-soft: rgba(32, 33, 39, 0.86);
+  --vp-c-bg: rgba(24, 29, 36, 0.94);
+  --vp-c-bg-alt: rgba(20, 25, 32, 0.94);
+  --vp-c-bg-elv: rgba(32, 38, 47, 0.96);
+  --vp-c-bg-soft: rgba(32, 38, 47, 0.9);
+  --vp-c-text-1: #e6e9ef;
+  --vp-c-text-2: #b8c0cc;
+  --vp-c-text-3: #929dac;
+  --vp-c-divider: rgba(174, 190, 211, 0.16);
+  --vp-c-gutter: rgba(174, 190, 211, 0.1);
+}
+
+[data-theme="dark"] body:not(:has(.vp-home-hero))::before {
+  opacity: 0.08;
 }
 
 
@@ -45,7 +55,7 @@ body:not(:has(.vp-home-hero)) {
 
 .vp-navbar.home.top,
 .vp-navbar.home:not(.top) {
-  background-color: rgba(255, 255, 255, 0.04) !important;
+  background-color: rgba(248, 250, 252, 0.78) !important;
   backdrop-filter: blur(12px) saturate(140%);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
@@ -70,6 +80,16 @@ body:not(:has(.vp-home-hero)) {
 
 .vp-home-hero.full {
   height: calc(100vh + var(--vp-nav-height)) !important;
+}
+
+/* Dim the clear wallpaper only in dark mode; keep the text above it. */
+[data-theme="dark"] .vp-home-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 25, 32, 0.42), rgba(20, 25, 32, 0.2));
 }
 
 .vp-home-hero.full .hero-container {

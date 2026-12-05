@@ -60,7 +60,7 @@ export default defineThemeConfig({
       profile: {
         avatar: '/1.png',
         name: 'linxaura',
-        description: '犹豫和果决中前进。',
+        description: '一念踌躇，一程山水。',
         // circle: true,
         // location: '',
         // organization: '',
@@ -87,7 +87,7 @@ export default defineThemeConfig({
       profile: {
         avatar: '/1.png',
         name: 'linxaura',
-        description: 'Forward, through hesitation and resolve.',
+        description: 'A pause in thought, a journey through landscapes.',
         // circle: true,
         // location: '',
         // organization: '',

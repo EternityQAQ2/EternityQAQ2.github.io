@@ -34,12 +34,12 @@ export default defineUserConfig({
   lang: 'zh-CN',
   locales: {
     '/': {
-      title: 'linxaura',
+      title: 'LINXAURA',
       lang: 'zh-CN',
       description: 'a blog website',
     },
     '/en/': {
-      title: 'linxaura',
+      title: 'LINXAURA',
       lang: 'en-US',
       description: 'a blog website',
     },
