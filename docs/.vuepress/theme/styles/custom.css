@@ -24,6 +24,12 @@ body:not(:has(.vp-home-hero))::before {
   opacity: 0.12;
 }
 
+/* The gallery iframe renders its own wallpaper; skip the parent's copy so
+   /gallery/ doesn't download desktop.png twice. */
+body:has(.gallery-wrapper)::before {
+  background-image: none;
+}
+
 body:not(:has(.vp-home-hero)) {
   --vp-c-bg: rgba(255, 255, 255, 0.92);
   --vp-c-bg-alt: rgba(246, 246, 247, 0.9);

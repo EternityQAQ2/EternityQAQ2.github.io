@@ -42,13 +42,13 @@ const frameSrc = computed(() =>
   position: fixed;
   inset: var(--vp-nav-height, 56px) 0 0 0;
   z-index: 0;
-  background: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
-    url('/desktop.png') center / cover no-repeat;
+  /* The iframe already paints the wallpaper, so keep only a tint fallback here
+     to avoid downloading desktop.png a second time. */
+  background: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78));
 }
 
 :global([data-theme="dark"]) .gallery-wrapper {
-  background: linear-gradient(rgba(18, 23, 30, 0.82), rgba(18, 23, 30, 0.82)),
-    url('/desktop.png') center / cover no-repeat;
+  background: linear-gradient(rgba(18, 23, 30, 0.82), rgba(18, 23, 30, 0.82));
 }
 
 .gallery-frame {
