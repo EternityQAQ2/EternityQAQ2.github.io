@@ -125,7 +125,8 @@ const staticWebBuildPlugins: PluginOption[] = [
           },
         },
         {
-          urlPattern: /\.(?:png|jpg|jpeg|svg|webp)$/,
+          // Allow query strings so content-versioned thumbnail URLs (e.g. `?v=ab12cd34`) are cached too.
+          urlPattern: /\.(?:png|jpg|jpeg|svg|webp)(?:\?.*)?$/i,
           handler: 'CacheFirst',
           options: {
             cacheName: 'images-cache',

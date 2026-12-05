@@ -189,6 +189,7 @@ export const MasonryPhotoItem = memo(({ data, width }: { data: PhotoManifest; wi
           src={data.thumbnailUrl}
           alt={data.title}
           loading="lazy"
+          decoding="async"
           className={'absolute inset-0 h-full w-full object-cover duration-300 group-hover:scale-105'}
           onLoad={handleImageLoad}
           onError={handleImageError}

@@ -10,7 +10,10 @@ import { generateBlurhash } from './blurhash.js'
 
 // 常量定义
 const THUMBNAIL_DIR = path.join(workdir, 'public/thumbnails')
-const THUMBNAIL_QUALITY = 100
+// Quality 100 produced 200–600 KB files for 600px thumbnails, which made the
+// gallery load tens of megabytes on first paint. 75 + mozjpeg is visually
+// indistinguishable at grid sizes and cuts the payload by ~5x.
+const THUMBNAIL_QUALITY = 75
 const THUMBNAIL_WIDTH = 600
 
 // 获取缩略图路径信息
@@ -100,7 +103,7 @@ async function generateNewThumbnail(
       .resize(THUMBNAIL_WIDTH, null, {
         withoutEnlargement: true,
       })
-      .jpeg({ quality: THUMBNAIL_QUALITY })
+      .jpeg({ quality: THUMBNAIL_QUALITY, mozjpeg: true, progressive: true })
       .toBuffer()
 
     // 保存到文件

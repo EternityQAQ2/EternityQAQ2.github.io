@@ -217,6 +217,7 @@ export const ActiveFiltersHero = () => {
                     alt=""
                     className="h-full w-full scale-105 object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-linear-to-br from-black/80 via-black/50 to-black/80" />
                 </div>

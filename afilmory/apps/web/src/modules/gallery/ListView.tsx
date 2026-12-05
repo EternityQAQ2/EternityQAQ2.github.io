@@ -155,6 +155,8 @@ const PhotoCard = ({ photo }: { photo: PhotoManifest }) => {
           ref={imageRef}
           src={photo.thumbnailUrl || photo.originalUrl}
           alt={photo.title || 'Photo'}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 lg:object-cover"
         />
         {/* Tags 覆盖在图片上 */}
