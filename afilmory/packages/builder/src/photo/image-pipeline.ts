@@ -23,6 +23,7 @@ import { extractPhotoInfo } from './info-extractor.js'
 import { processLivePhoto } from './live-photo-handler.js'
 import { getGlobalLoggers } from './logger-adapter.js'
 import { detectMotionPhoto } from './motion-photo-detector.js'
+import { buildPhotoId } from './photo-id.js'
 import type { PhotoProcessorOptions } from './processor.js'
 
 export interface ProcessedImageData {
@@ -134,14 +135,7 @@ async function generatePhotoId(s3Key: string): Promise<string> {
       processing: { digestSuffixLength },
     },
   } = builder.getConfig()
-  if (!digestSuffixLength || digestSuffixLength <= 0) {
-    return path.basename(s3Key, path.extname(s3Key))
-  }
-
-  const baseName = path.basename(s3Key, path.extname(s3Key))
-  const sha256 = crypto.createHash('sha256').update(s3Key).digest('hex')
-  const digestSuffix = sha256.slice(0, digestSuffixLength)
-  return `${baseName}_${digestSuffix}`
+  return buildPhotoId(s3Key, digestSuffixLength)
 }
 
 /**

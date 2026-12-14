@@ -1,11 +1,10 @@
-import path from 'node:path'
-
 import type { AfilmoryManifest, CameraInfo, LensInfo, PhotoManifestItem, ProcessPhotoResult } from '@afilmory/typing'
 
 import { thumbnailExists } from '../image/thumbnail.js'
 import { logger } from '../logger/index.js'
 import { handleDeletedPhotos, loadExistingManifest, needsUpdate, saveManifest } from '../manifest/manager.js'
 import { CURRENT_MANIFEST_VERSION } from '../manifest/version.js'
+import { buildPhotoId } from '../photo/photo-id.js'
 import type { PhotoProcessorOptions } from '../photo/processor.js'
 import { processPhoto } from '../photo/processor.js'
 import type { PluginRunState } from '../plugins/manager.js'
@@ -723,7 +722,7 @@ export class AfilmoryBuilder {
 
     for (const obj of imageObjects) {
       const { key } = obj
-      const photoId = path.basename(key, path.extname(key))
+      const photoId = buildPhotoId(key, this.config.system.processing.digestSuffixLength)
       const existingItem = existingManifestMap.get(key)
 
       // 新图片需要处理
