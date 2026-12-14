@@ -14,7 +14,10 @@ export default defineBuilderConfig(() => ({
     processing: {
       defaultConcurrency: 10,
       enableLivePhotoDetection: true,
-      digestSuffixLength: 0,
+      // 必须 > 0：不同相册里存在同名文件（如 20250301海之韵/DSC_0046.jpg 与
+      // 20250612大连滨海地质公园/DSC_0046.jpg）。为 0 时照片 ID 只取文件名，
+      // 会导致 ID / 缩略图文件重名，画廊里出现缩略图与高清图不是同一张的 bug。
+      digestSuffixLength: 8,
     },
     observability: {
       showProgress: true,
