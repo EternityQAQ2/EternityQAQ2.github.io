@@ -54,6 +54,10 @@ body:not(:has(.vp-home-hero)) {
   opacity: 0.08;
 }
 
+[data-theme="dark"] body:has(.vp-posts, .vp-doc-container.is-posts):not(:has(.vp-home-hero))::before {
+  opacity: 0.18;
+}
+
 
 /* ============================================================
  * Navbar
