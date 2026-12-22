@@ -20,7 +20,7 @@ import { enNavbar, zhNavbar } from './navbar'
 export default defineThemeConfig({
   //logo: '/1.png',
 
-  appearance: true,  // 配置 深色模式
+  appearance: true,  // 默认跟随系统主题，保留用户手动切换的偏好
 
   social: [
     { icon: 'github', link: 'https://github.com/EternityQAQ2/linxaura' },
@@ -46,11 +46,13 @@ export default defineThemeConfig({
   },
 
   /* 过渡动画 @see https://theme-plume.vuejs.press/config/theme/#transition */
-  // transition: {
-  //   page: true,        // 启用 页面间跳转过渡动画
-  //   postList: true,    // 启用 博客文章列表过渡动画
-  //   appearance: 'fade',  // 启用 深色模式切换过渡动画, 或配置过渡动画类型
-  // },
+  transition: {
+    page: true,
+    postList: true,
+    // 整页 View Transition 快照会与壁纸、半透明背景及相册 iframe 的主题更新产生闪屏。
+    // 仅关闭亮/暗切换动画，不影响系统主题检测或其他页面动画。
+    appearance: false,
+  },
 
   locales: {
     '/': {
